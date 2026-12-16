@@ -121,14 +121,32 @@ d.querySelectorAll('[data-carousel]').forEach(box=>{
 /* --- Tira de fotos: duplica el contenido para que el bucle no tenga cortes --- */
 d.querySelectorAll('.marquee-track').forEach(t=>{const c=t.innerHTML;t.insertAdjacentHTML('beforeend',c);[...t.children].slice(t.children.length/2).forEach(n=>n.setAttribute('aria-hidden','true'))});
 
-/* --- Formulario: abre el correo del visitante con el mensaje ya escrito --- */
-d.querySelectorAll('form[action^="mailto:"]').forEach(form=>form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const to=form.getAttribute('action').replace('mailto:','');const f=new FormData(form);
-  const subject=`Consulta web de ${f.get('nombre')}`;
-  const body=`${f.get('mensaje')}\n\n${f.get('nombre')}\n${f.get('email')}`;
-  window.location.href=`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}));
+/* --- Formulario de contacto ---
+   Los mensajes se envían al Gmail de la casa a través de FormSubmit (formsubmit.co).
+   Para cambiar el destino basta con cambiar FORM_EMAIL. Si está vacío, el formulario
+   abre el programa de correo del visitante con el mensaje ya escrito. */
+const FORM_EMAIL='';
+d.querySelectorAll('form.form').forEach(form=>{
+  const status=form.querySelector('.form-status'),btn=form.querySelector('button[type="submit"]');
+  const show=(msg,type)=>{if(!status)return;status.hidden=false;status.className='form-status is-'+type;status.innerHTML=msg};
+  const mailto=f=>{const to=(form.getAttribute('action')||'').replace('mailto:','')||'hola@elbalcondetera.com';
+    window.location.href=`mailto:${to}?subject=${encodeURIComponent('Consulta web de '+f.get('nombre'))}&body=${encodeURIComponent(`${f.get('mensaje')}\n\n${f.get('nombre')}\n${f.get('email')}`)}`};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const f=new FormData(form);
+    if(f.get('_honey'))return; // trampa para robots de spam
+    if(!FORM_EMAIL){mailto(f);return}
+    f.append('_subject',`Nueva consulta web de ${f.get('nombre')}`);f.append('_template','table');f.append('_captcha','false');f.append('_replyto',f.get('email'));
+    btn.disabled=true;btn.classList.add('is-sending');show('Enviando tu mensaje…','sending');
+    try{
+      const r=await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`,{method:'POST',headers:{Accept:'application/json'},body:f});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+      form.reset();show('<strong>¡Gracias! Hemos recibido tu mensaje.</strong> Te responderemos lo antes posible.','ok');
+    }catch(err){
+      show('No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos a <a href="mailto:hola@elbalcondetera.com">hola@elbalcondetera.com</a>.','error');
+    }finally{btn.disabled=false;btn.classList.remove('is-sending')}
+  });
+});
 
 /* --- Índice de las páginas legales: plegado en móvil --- */
 const toc=d.querySelector('.legal-toc');if(toc&&window.matchMedia('(max-width:700px)').matches)toc.open=false;

@@ -377,3 +377,13 @@ figure{margin:0}
   .js .media.unveil img,.js .hero-photo img,.media[data-parallax] img{transform:none!important}
   .js .manifesto .wd{opacity:1}
 }
+/* Formulario: campo trampa, estados de envío */
+.form-honey{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.form{position:relative}
+.form .btn.is-sending{opacity:.6;pointer-events:none}
+.form-status{margin:4px 0 0;padding:14px 16px;border-radius:var(--radius-s);font-size:15px;line-height:1.45;border:1.5px solid currentColor}
+.form-status.is-sending{opacity:.75;border-style:dashed}
+.form-status.is-ok{background:rgba(120,160,90,.14)}
+.form-status.is-error{background:rgba(200,90,60,.12)}
+.form-status a{text-decoration:underline}
+.form-legal strong{font-weight:600}
