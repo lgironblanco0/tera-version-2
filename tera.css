@@ -491,3 +491,9 @@ figure{margin:0}
 .post-body blockquote{margin:1.4em 0;padding:4px 0 4px 22px;border-left:3px solid var(--retama);font-size:1.15em;line-height:1.5;font-style:italic}
 .post-body blockquote p{margin:0}
 @media (max-width:1000px){.post-aside nav.post-box,.post-aside>.btn{display:none}}
+/* Botón flotante de WhatsApp */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:99px;background:var(--pinar);color:var(--cal);font:600 15px/1 var(--font);text-decoration:none;box-shadow:0 14px 34px -14px rgba(15,30,24,.6);transition:transform .35s var(--ease),background .3s}
+.wa-float svg{width:22px;height:22px;color:#25D366}
+.wa-float:hover{transform:translateY(-2px);background:var(--pinar-2)}
+body.menu-open .wa-float{display:none}
+@media (max-width:700px){.wa-float{right:14px;bottom:14px;padding:0 15px}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}

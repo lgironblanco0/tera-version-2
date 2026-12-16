@@ -137,7 +137,7 @@ d.querySelectorAll('.marquee-track').forEach(t=>{const c=t.innerHTML;t.insertAdj
    Los mensajes se envían al Gmail de la casa a través de FormSubmit (formsubmit.co).
    Para cambiar el destino basta con cambiar FORM_EMAIL. Si está vacío, el formulario
    abre el programa de correo del visitante con el mensaje ya escrito. */
-const FORM_EMAIL='';
+const FORM_EMAIL='lgironblanco@gmail.com'; // PRUEBA. Tras activar FormSubmit, cambiar por el código alias que envían (así el email no queda a la vista)
 d.querySelectorAll('form.form').forEach(form=>{
   const status=form.querySelector('.form-status'),btn=form.querySelector('button[type="submit"]');
   const show=(msg,type)=>{if(!status)return;status.hidden=false;status.className='form-status is-'+type;status.innerHTML=msg};
@@ -159,6 +159,18 @@ d.querySelectorAll('form.form').forEach(form=>{
     }finally{btn.disabled=false;btn.classList.remove('is-sending')}
   });
 });
+
+/* --- Botón flotante de WhatsApp ---
+   Poner aquí el número con prefijo de país y sin espacios ni '+', p. ej. '34600111222'.
+   Mientras esté vacío, el botón no aparece. */
+const WHATSAPP='';
+if(WHATSAPP){
+  const wa=d.createElement('a');wa.className='wa-float';wa.target='_blank';wa.rel='noopener';
+  wa.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, os escribo desde la web de El Balcón de Tera. ')}`;
+  wa.setAttribute('aria-label','Escríbenos por WhatsApp');
+  wa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span>';
+  d.body.appendChild(wa);
+}
 
 /* --- Índice de las páginas legales: plegado en móvil --- */
 const toc=d.querySelector('.legal-toc');if(toc&&window.matchMedia('(max-width:700px)').matches)toc.open=false;
