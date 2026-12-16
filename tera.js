@@ -163,7 +163,7 @@ d.querySelectorAll('form.form').forEach(form=>{
 /* --- Botón flotante de WhatsApp ---
    Poner aquí el número con prefijo de país y sin espacios ni '+', p. ej. '34600111222'.
    Mientras esté vacío, el botón no aparece. */
-const WHATSAPP='';
+const WHATSAPP='34643991757'; // número de Luis, de prueba
 if(WHATSAPP){
   const wa=d.createElement('a');wa.className='wa-float';wa.target='_blank';wa.rel='noopener';
   wa.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, os escribo desde la web de El Balcón de Tera. ')}`;
