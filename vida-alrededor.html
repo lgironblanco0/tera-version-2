@@ -7,7 +7,7 @@
 <meta name="description" content="Artículos y planes para conocer Tera y la provincia de Soria en cada estación del año.">
 <meta name="theme-color" content="#F1F0EA">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tera.css?v=2">
+<link rel="stylesheet" href="tera.css?v=3">
 <link rel="stylesheet" href="aviso.css?v=2">
 </head>
 <body id="top">
@@ -43,9 +43,11 @@
   <label class="field">Tu nombre<input name="nombre" autocomplete="name" required></label>
   <label class="field">Tu email<input type="email" name="email" autocomplete="email" required></label>
   <label class="field">¿Qué fechas tienes en mente? ¿Cuántos sois?<textarea name="mensaje" rows="4" required></textarea></label>
-  <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="politica-privacidad.html">política de privacidad</a></span></label>
+  <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="consent"><input type="checkbox" name="privacidad" value="Aceptada" required><span>He leído y acepto la <a href="politica-privacidad.html">política de privacidad</a></span></label>
   <button class="btn btn-yellow" type="submit"><span data-roll>Enviar mensaje</span><i class="dot" aria-hidden="true"></i></button>
-  <p class="form-legal">Usaremos tus datos solo para responder a tu consulta. Puedes acceder a ellos, rectificarlos o borrarlos escribiéndonos. Más información en la <a href="politica-privacidad.html">política de privacidad</a>.</p>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <p class="form-legal"><strong>Información básica sobre protección de datos.</strong> Responsable: titular de El Balcón de Tera. Finalidad: responder a tu consulta. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros; el mensaje se envía a través de nuestro proveedor de formularios y de correo. Derechos: acceder, rectificar y suprimir tus datos, entre otros, escribiéndonos. Más información en la <a href="politica-privacidad.html">política de privacidad</a>.</p>
 </form>
   </div>
 </section>
@@ -60,6 +62,6 @@
   <p class="footer-word" aria-hidden="true">El Balcón <span class="thin">de Tera</span></p>
   <div class="footer-bottom"><span>© 2026 El Balcón de Tera</span><a href="#top">Volver arriba</a></div>
 </footer>
-<script src="tera.js?v=2" defer></script>
+<script src="tera.js?v=3" defer></script>
 </body>
 </html>

@@ -92,10 +92,19 @@ const toggle=d.querySelector('.menu-toggle'),nav=d.querySelector('.site-nav');
 if(toggle&&nav){
   nav.querySelectorAll('a').forEach((a,i)=>a.style.setProperty('--i',i));
   const label=toggle.querySelector('.menu-label');
-  const set=open=>{nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));d.body.classList.toggle('menu-open',open);if(label)label.textContent=open?'Cerrar':'Menú';if(open)header.classList.remove('is-hidden')};
-  toggle.addEventListener('click',()=>set(!nav.classList.contains('is-open')));
+  const isOpen=()=>nav.classList.contains('is-open');
+  const set=open=>{nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));d.body.classList.toggle('menu-open',open);if(label)label.textContent=open?'Cerrar':'Menú';if(open){header.classList.remove('is-hidden');const first=nav.querySelector('a');if(first)setTimeout(()=>first.focus({preventScroll:true}),60)}};
+  toggle.addEventListener('click',()=>set(!isOpen()));
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
-  d.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  // con el menú abierto, el tabulador se queda dentro del menú; Esc lo cierra y devuelve el foco al botón
+  d.addEventListener('keydown',e=>{
+    if(!isOpen())return;
+    if(e.key==='Escape'){set(false);toggle.focus();return}
+    if(e.key!=='Tab')return;
+    const items=[...nav.querySelectorAll('a'),toggle];const i=items.indexOf(d.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();items[items.length-1].focus()}
+    else if(!e.shiftKey&&(i===-1||i===items.length-1)){e.preventDefault();items[0].focus()}
+  });
   window.matchMedia('(min-width:1081px)').addEventListener('change',e=>{if(e.matches)set(false)});
 }
 
@@ -106,8 +115,11 @@ d.querySelectorAll('[data-carousel]').forEach(box=>{
   const update=()=>{const max=track.scrollWidth-track.clientWidth;const p=max>0?track.scrollLeft/max:1;
     if(bar)bar.style.setProperty('--p',(track.clientWidth/track.scrollWidth+(1-track.clientWidth/track.scrollWidth)*p).toFixed(3));
     if(prev)prev.disabled=track.scrollLeft<4;if(next)next.disabled=track.scrollLeft>max-4};
-  prev&&prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
-  next&&next.addEventListener('click',()=>track.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
+  // avanza o retrocede justo una habitación (calculado sobre la posición, para no saltarse ninguna)
+  const go=dir=>{const s=step(),max=track.scrollWidth-track.clientWidth;let i=Math.round(track.scrollLeft/s);if(dir<0&&track.scrollLeft>=max-4)i=Math.ceil(max/s);
+    track.scrollTo({left:Math.min(Math.max((i+dir)*s,0),max),behavior:reduce?'auto':'smooth'})};
+  prev&&prev.addEventListener('click',()=>go(-1));
+  next&&next.addEventListener('click',()=>go(1));
   track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
   // arrastrar con el ratón (en táctil ya funciona el deslizamiento nativo)
   let down=false,sx=0,sl=0,moved=false;
@@ -134,7 +146,7 @@ d.querySelectorAll('form.form').forEach(form=>{
   form.addEventListener('submit',async e=>{
     e.preventDefault();const f=new FormData(form);
     if(f.get('_honey'))return; // trampa para robots de spam
-    if(!FORM_EMAIL){mailto(f);return}
+    if(!FORM_EMAIL){mailto(f);show('Se abrirá tu programa de correo con el mensaje ya escrito: solo tienes que enviarlo. Si no se abre, escríbenos directamente a <a href="mailto:hola@elbalcondetera.com">hola@elbalcondetera.com</a>.','info');return}
     f.append('_subject',`Nueva consulta web de ${f.get('nombre')}`);f.append('_template','table');f.append('_captcha','false');f.append('_replyto',f.get('email'));
     btn.disabled=true;btn.classList.add('is-sending');show('Enviando tu mensaje…','sending');
     try{
