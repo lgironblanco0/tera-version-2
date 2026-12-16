@@ -1,13 +1,17 @@
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
-menu?.addEventListener('click',()=>nav.classList.toggle('open'));
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const setMenu=open=>{nav?.classList.toggle('open',open);menu?.setAttribute('aria-expanded',String(open));menu?.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');document.body.classList.toggle('menu-open',open&&!!document.querySelector('.page-header'))};
+menu?.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+// Índice de las páginas legales: plegado en móvil para no tapar el texto
+const toc=document.querySelector('.legal-toc');if(toc&&window.matchMedia('(max-width:750px)').matches)toc.open=false;
 const header=document.querySelector('.header');
 const footer=document.querySelector('.grand-footer');
 const updateChrome=()=>{header?.classList.toggle('is-scrolled',window.scrollY>70);if(footer&&footer.getBoundingClientRect().top<window.innerHeight*.88)footer.classList.add('is-visible')};
 window.addEventListener('scroll',updateChrome,{passive:true});
 updateChrome();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
-document.querySelectorAll('section:not(.room-showcase),figure,.space-list article,.pillars article,.room-card').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+document.querySelectorAll('section:not(.room-showcase):not(.legal-section):not(.legal-wrap),figure,.space-list article,.pillars article,.room-card').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
 
 const showcase=document.querySelector('.room-showcase');
 if(showcase){
