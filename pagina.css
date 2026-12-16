@@ -38,3 +38,5 @@ html{scroll-padding-top:24px}
 .cookie-head{display:none}.cookie-row{grid-template-columns:1fr;padding:18px 0}.browser-links{grid-template-columns:1fr}.browser-links a{padding:15px 20px}}
 .legal-summary .footer-label{text-transform:uppercase}.page-header .logo{position:relative;z-index:30}
 @media(min-width:751px){.legal-toc summary{pointer-events:none}.legal-toc summary::after{display:none}}
+.cookie-row small{display:none}.cookie-row strong{font-weight:600}
+@media(max-width:750px){.cookie-row{gap:10px}.cookie-row small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#68705F;margin-bottom:2px}.cookie-row span:first-child small{display:inline;margin-left:10px;letter-spacing:.08em}}

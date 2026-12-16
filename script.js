@@ -41,3 +41,11 @@ document.querySelectorAll('form[action^="mailto:"]').forEach(form=>form.addEvent
   const body=`${d.get('mensaje')}\n\n${d.get('nombre')}\n${d.get('email')}`;
   window.location.href=`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }));
+
+// Aviso legal y cookies: ventana en la primera visita. Solo guarda que se ha aceptado (dato técnico, sin seguimiento).
+(()=>{const KEY='balcon-aviso-aceptado';let ok=false;try{ok=localStorage.getItem(KEY)==='1'}catch(e){}
+if(ok)return;
+const box=document.createElement('div');box.className='aviso-legal-popup';box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');box.setAttribute('aria-labelledby','aviso-titulo');
+box.innerHTML='<p class="aviso-kicker">Antes de seguir</p><h2 id="aviso-titulo">Bienvenido a <em>El Balcón de Tera</em></h2><p>Al navegar por esta web aceptas nuestro <a href="aviso-legal.html">aviso legal</a>. No usamos cookies de seguimiento ni publicidad: solo recordamos que has leído este aviso. Más detalles en la <a href="politica-cookies.html">política de cookies</a>.</p><div class="aviso-actions"><a class="aviso-more" href="politica-privacidad.html">Privacidad</a><button type="button">Aceptar</button></div>';
+document.body.appendChild(box);requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('is-visible')));
+box.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem(KEY,'1')}catch(e){}box.classList.remove('is-visible');setTimeout(()=>box.remove(),450)});})();
