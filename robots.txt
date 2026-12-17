@@ -1,0 +1,6 @@
+# El Balcón de Tera
+User-agent: *
+Allow: /
+
+# Al lanzar con dominio propio, añadir la línea del sitemap:
+# Sitemap: https://DOMINIO/sitemap.xml

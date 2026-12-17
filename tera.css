@@ -216,6 +216,8 @@ figure{margin:0}
 .place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:baseline;padding:clamp(22px,3vw,40px) 0;border-bottom:1px solid var(--line);position:relative}
 .place h3{font-weight:700;font-stretch:78%;font-size:clamp(2rem,5vw,4.4rem);letter-spacing:-.035em;line-height:.95;margin:0;transition:transform .6s var(--ease),color .3s}
 .place p{margin:0;color:var(--musgo);max-width:46ch}
+.place .place-more{grid-column:2;margin-top:-12px;color:var(--pinar);font-size:15px}
+@media (max-width:700px){.place .place-more{grid-column:auto;margin-top:0}}
 .place::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--retama);transform:scale(0);transition:transform .5s var(--ease)}
 .place:hover::before{transform:scale(1)}
 .place:hover h3{transform:translateX(30px)}
