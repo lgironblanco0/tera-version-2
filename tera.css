@@ -499,3 +499,4 @@ figure{margin:0}
 .wa-float:hover{transform:translateY(-2px);background:var(--pinar-2)}
 body.menu-open .wa-float{display:none}
 @media (max-width:700px){.wa-float{right:14px;bottom:14px;padding:0 15px}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.form-why{display:block;margin-top:8px;font-size:12px;opacity:.65;word-break:break-word}

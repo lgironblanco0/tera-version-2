@@ -152,10 +152,13 @@ d.querySelectorAll('form.form').forEach(form=>{
     try{
       const r=await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`,{method:'POST',headers:{Accept:'application/json'},body:f});
       const j=await r.json().catch(()=>({}));
-      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
       form.reset();show('<strong>¡Gracias! Hemos recibido tu mensaje.</strong> Te responderemos lo antes posible.','ok');
     }catch(err){
-      show('No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos a <a href="mailto:hola@elbalcondetera.com">hola@elbalcondetera.com</a>.','error');
+      const why=String(err&&err.message||err);console.warn('Formulario: FormSubmit respondió:',why);
+      const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      show(`No hemos podido enviar el mensaje. <a href="#" data-mailto>Envíalo desde tu correo</a> (se abre ya escrito) o escríbenos a <a href="mailto:hola@elbalcondetera.com">hola@elbalcondetera.com</a>.<small class="form-why">Detalle técnico: ${esc(why)}</small>`,'error');
+      status.querySelector('[data-mailto]')?.addEventListener('click',ev=>{ev.preventDefault();mailto(f)});
     }finally{btn.disabled=false;btn.classList.remove('is-sending')}
   });
 });
